@@ -22,7 +22,6 @@
 
 A full-stack, real-time multiplayer typing game where players compete against each other, track their typing performance, and climb the leaderboard.
 
-**Maintained by [Mohit Kumar](https://github.com/Mohit-kumar123)**
 
 ---
 
