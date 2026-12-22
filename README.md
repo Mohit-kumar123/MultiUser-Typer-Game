@@ -1,288 +1,310 @@
-# 🚀 Multi-Typer: Real-Time Multiplayer Typing Game
 
-<div align="center">
+# 🚀 Multi-Typer — Real-Time Multiplayer Typing Game
 
-![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
-![Angular](https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white)
-![NestJS](https://img.shields.io/badge/NestJS-E0234E?style=for-the-badge&logo=nestjs&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
-![Socket.io](https://img.shields.io/badge/Socket.io-010101?style=for-the-badge&logo=socket.io&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=redis&logoColor=white)
+[![Angular](https://img.shields.io/badge/Angular-21-DD0031?logo=angular&logoColor=white)](https://angular.dev/)
+[![NestJS](https://img.shields.io/badge/NestJS-11-E0234E?logo=nestjs&logoColor=white)](https://nestjs.com/)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-DC382D?logo=redis&logoColor=white)
+![Socket.IO](https://img.shields.io/badge/Socket.IO-4-010101?logo=socketdotio&logoColor=white)
 
-*A competitive real-time multiplayer typing game with live progress tracking, secure authentication, and interactive gameplay*
+A full-stack, real-time multiplayer typing game where players compete against each other, track their typing performance, and climb the leaderboard.
 
-[🎮 Demo](#demo) • [🚀 Quick Start](#quick-start) • [📖 Documentation](#documentation) • [🛠 Tech Stack](#tech-stack)
-
-</div>
+**Maintained by [Mohit Kumar](https://github.com/Mohit-kumar123)**
 
 ---
 
-## 🎯 Project Overview
+## ✨ Key Features
 
-**Multi-Typer** is a competitive real-time multiplayer typing game that brings the excitement of speed typing competitions to the web. Players can create or join typing rooms, compete against friends in real-time, and track their performance with detailed analytics.
-
-### ✨ Key Features
-
-- **🏁 Real-Time Competition**: Live multiplayer typing races with instant progress tracking
-- **📊 Live Analytics**: Real-time WPM, accuracy, and progress monitoring
-- **🎮 Interactive Gameplay**: Dynamic character-by-character feedback with visual indicators
-- **🔒 Secure Authentication**: JWT-based auth with HTTP-only cookies and bcrypt encryption
-- **🏆 Leaderboards**: Comprehensive ranking system with detailed performance metrics
-- **🎨 Modern UI/UX**: Responsive design with beautiful animations and visual feedback
-- **⚡ High Performance**: WebSocket-powered real-time communication with Redis caching
+- Real-time multiplayer typing competitions
+- Create and join multiplayer rooms
+- Live player progress and synchronized countdowns
+- Real-time WPM and accuracy tracking
+- Character-level typing feedback
+- JWT-based authentication and protected routes
+- Persistent leaderboards and player statistics
+- Redis-powered game state management
+- Responsive user interface
 
 ---
 
-## 🎮 Gameplay Features
+## 🛠️ Tech Stack
 
-### 🏠 Room Management
-- **Create Private Rooms**: Host custom typing competitions with friends
-- **Join Existing Rooms**: Browse and join active typing sessions
-- **Real-Time Lobby**: See players joining/leaving in real-time
-- **Creator Controls**: Start games, manage participants, and room settings
-
-### 🏃‍♂️ Live Typing Experience
-- **Character-Level Feedback**: Instant visual feedback for each keystroke
-- **Real-Time Progress**: Live WPM, accuracy, and completion tracking
-- **Mistake Tracking**: Detailed error analysis with visual indicators
-- **Dynamic Difficulty**: Varied paragraph content for different skill levels
-
-### 📈 Performance Analytics
-- **Words Per Minute (WPM)**: Real-time speed calculation
-- **Accuracy Percentage**: Precision tracking with mistake analysis
-- **Completion Time**: Race duration and timing statistics
-- **Progress Visualization**: Live progress bars and completion status
+| Layer | Technology |
+|---|---|
+| Frontend | Angular 21, TypeScript, SCSS |
+| State Management | Angular Signals |
+| Backend | NestJS 11, TypeScript |
+| Database | PostgreSQL 16 |
+| ORM | Sequelize 6 |
+| Cache & Game State | Redis |
+| Real-Time Communication | Socket.IO |
+| Authentication | JWT, Passport.js, bcrypt |
+| Database Hosting | Neon PostgreSQL |
+| Redis Hosting | Upstash |
+| Infrastructure | Docker, Docker Compose, Nginx |
 
 ---
 
-## 🏗 System Architecture
+## 🏗️ System Architecture
 
-### 🌐 Frontend (Angular 18)
-- **Component-Based Architecture**: Modular, reusable UI components
-- **Real-Time Updates**: Socket.io integration for instant game updates
-- **State Management**: Signal-based reactive state management
-- **Route Guards**: Protected routes with authentication validation
-- **Responsive Design**: Mobile-first responsive UI with SCSS styling
+```mermaid
+flowchart TD
+    A[Angular Frontend] <-->|REST API and WebSockets| B[NestJS Backend]
+    B <-->|Sequelize ORM| C[Neon PostgreSQL]
+    B <-->|Redis Client| D[Upstash Redis]
+```
 
-### ⚙️ Backend (NestJS)
-- **WebSocket Gateway**: Real-time bidirectional communication
-- **JWT Authentication**: Secure token-based authentication system
-- **Database Integration**: PostgreSQL with Sequelize ORM
-- **Redis Caching**: High-performance session and game state management
-- **Input Validation**: Comprehensive data validation and sanitization
+### Frontend
 
-### 🗄 Database Design
-- **Users Table**: Secure user credentials and profile management
-- **Paragraphs Table**: Typing content with difficulty variations
-- **Session Management**: Redis-based real-time game state storage
+- Standalone Angular components
+- Angular Signals for reactive state management
+- HTTP interceptors and route guards
+- Socket.IO client integration
+- Dynamic typing and progress visualization
 
----
+### Backend
 
-## 🚀 Quick Start
-
-### 📋 Prerequisites
-- **Node.js** 18+ 
-- **Docker & Docker Compose**
-- **PostgreSQL** 13+
-- **Redis** 6+ (via Docker)
-
-### 🔧 Installation
-
-1. **Clone Repository**
-   ```bash
-   git clone https://github.com/kelp-nandan/multityper.git
-   cd multityper
-   ```
-
-2. **Start Infrastructure**
-   ```bash
-   # Start PostgreSQL and Redis
-   docker-compose up -d
-   ```
-
-3. **Backend Setup**
-   ```bash
-   cd server
-   npm install
-   
-   # Run database migrations
-   npm run db:migrate
-   
-   # Start development server
-   npm run start:dev
-   ```
-
-4. **Frontend Setup**
-   ```bash
-   cd ../client
-   npm install
-   
-   # Start Angular development server
-   npm start
-   ```
-
-5. **Access Application**
-   - **Frontend**: http://localhost:4200
-   - **Backend API**: http://localhost:3000
-   - **WebSocket**: ws://localhost:3000
-
-
----
-
-## 🛠 Tech Stack
-
-### Frontend Stack
-- **Framework**: Angular 18 with Standalone Components
-- **Language**: TypeScript 5.9+
-- **Styling**: SCSS with CSS Custom Properties
-- **Real-Time**: Socket.io Client
-- **HTTP Client**: Angular HttpClient with Interceptors
-- **Routing**: Angular Router with Guards
-- **State Management**: Angular Signals
-
-### Backend Stack
-- **Framework**: NestJS 11 with TypeScript
-- **Authentication**: JWT with Passport.js
-- **WebSocket**: Socket.io with NestJS WebSocket Gateway
-- **Database**: PostgreSQL 13+ with Sequelize ORM
-- **Caching**: Redis 6+ for session management
-- **Security**: bcrypt, crypto-js, CORS protection
-- **Validation**: class-validator and class-transformer
-
-### DevOps & Tools
-- **Containerization**: Docker & Docker Compose
-- **Database Migrations**: Sequelize CLI
-- **Code Formatting**: Prettier
-- **Linting**: ESLint with TypeScript rules
-- **Process Management**: PM2 (production)
+- Modular NestJS architecture
+- REST APIs and WebSocket gateways
+- Room creation and lifecycle management
+- JWT access and refresh tokens
+- PostgreSQL integration using Sequelize
+- Redis-based real-time game state
 
 ---
 
 ## 📁 Project Structure
 
-```
-multityper/
-├── 🎨 client/                    # Angular Frontend Application
-│   ├── src/app/
-│   │   ├── 🎮 game-dashboard/    # Real-time typing interface
-│   │   ├── 🏠 gamelobby/         # Room management and lobby
-│   │   ├── 🏆 leaderboard/       # Performance rankings
-│   │   ├── 🔐 identity/          # Authentication system
-│   │   │   ├── guards/           # Route protection
-│   │   │   ├── services/         # Auth service
-│   │   │   └── interceptors/     # HTTP interceptors
-│   │   ├── 🌐 services/          # Core services
-│   │   └── 🎯 interfaces/        # TypeScript interfaces
-│   └── 🎨 styles/                # Global SCSS styles
-├── ⚙️ server/                    # NestJS Backend Application
+```text
+MultiUser-Typer-Game/
+├── client/
 │   ├── src/
-│   │   ├── 🔐 auth/              # JWT authentication
-│   │   ├── 👥 users/             # User management
-│   │   ├── 🏠 rooms/             # WebSocket room management
-│   │   ├── 📝 paragraph/         # Typing content management
-│   │   ├── 🔴 redis/             # Redis integration
-│   │   ├── 🗄 database/          # Database repositories
-│   │   └── ⚙️ config/            # Configuration management
-│   └── 📊 migrations/            # Database migrations
-└── 🐳 docker-compose.yml         # Infrastructure setup
+│   │   └── app/
+│   │       ├── game-dashboard/
+│   │       ├── gamelobby/
+│   │       ├── leaderboard/
+│   │       ├── identity/
+│   │       └── services/
+│   └── proxy.conf.json
+├── server/
+│   ├── src/
+│   │   ├── auth/
+│   │   ├── users/
+│   │   ├── rooms/
+│   │   ├── paragraph/
+│   │   ├── leaderboard/
+│   │   ├── redis/
+│   │   ├── database/
+│   │   └── config/
+│   ├── config/
+│   ├── migrations/
+│   └── .env.example
+├── nginx/
+├── docker-compose.yml
+└── README.md
 ```
 
 ---
 
-## 🔐 Security Features
+## 🚀 Getting Started
 
-### 🛡 Authentication & Authorization
-- **Dual-Layer Security**: SHA-256 frontend hashing + bcrypt backend encryption
-- **JWT Tokens**: Access/refresh token mechanism with secure rotation
-- **HTTP-Only Cookies**: XSS-resistant token storage
-- **Route Guards**: Frontend and backend route protection
-- **Session Management**: Automatic token refresh and logout
+### Prerequisites
 
-### 🔒 Data Protection
-- **Input Validation**: Comprehensive client and server-side validation
-- **SQL Injection Prevention**: Parameterized queries with Sequelize ORM
-- **CORS Protection**: Configured cross-origin resource sharing
-- **Rate Limiting**: API endpoint protection against abuse
-- **Environment Variables**: Sensitive configuration management
+- Node.js 22.12+ (tested with Node.js 22.17.1)
+- npm
+- Git
+- PostgreSQL database
+- Redis database
+
+Local PostgreSQL and Redis installations are not required when using Neon and Upstash.
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Mohit-kumar123/MultiUser-Typer-Game.git
+cd MultiUser-Typer-Game
+```
+
+### 2. Install backend dependencies
+
+```bash
+cd server
+npm ci
+```
+
+### 3. Configure environment variables
+
+Create a `.env` file inside the `server` directory.
+
+```env
+# PostgreSQL
+DATABASE_TYPE=postgres
+DATABASE_HOST=your_postgres_host
+DATABASE_PORT=5432
+DATABASE_USER=your_database_user
+DATABASE_PASSWORD=your_database_password
+DB_NAME=multityper
+DATABASE_SSL=true
+
+# Redis
+REDIS_HOST=your_redis_host
+REDIS_PORT=6379
+REDIS_USERNAME=default
+REDIS_PASSWORD=your_redis_password
+REDIS_TLS=true
+REDIS_TTL=3600
+REDIS_DB=0
+
+# Authentication
+JWT_SECRET=your_strong_random_jwt_secret
+JWT_EXPIRES_IN=15m
+JWT_REFRESH_EXPIRES_DAYS=7
+
+# Server
+PORT=3000
+NODE_ENV=development
+CORS_ORIGIN=http://localhost:4200
+```
+
+Never commit actual database credentials or `.env` files.
+
+### 4. Run database migrations
+
+```bash
+npx sequelize-cli db:migrate --config=config/config.js
+```
+
+The migrations create:
+
+- Users table
+- Paragraphs table with initial typing content
+- Player statistics columns
+
+### 5. Start the backend
+
+```bash
+npm run start:dev
+```
+
+### 6. Start the frontend
+
+Open a separate terminal:
+
+```bash
+cd client
+npm ci
+npm start
+```
+
+### 7. Access the application
+
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:4200 |
+| Backend | http://localhost:3000 |
+
+Angular's development proxy forwards API and WebSocket requests to the backend.
 
 ---
 
 ## 🎮 Game Flow
 
-1. **👤 Authentication**: Secure login with JWT tokens
-2. **🏠 Lobby Selection**: Browse or create typing rooms
-3. **🎯 Room Joining**: Real-time player management and room status
-4. **⏱ Game Countdown**: Synchronized start countdown for all players
-5. **🏃‍♂️ Live Typing**: Real-time character-by-character feedback
-6. **📊 Progress Tracking**: Live WPM, accuracy, and completion monitoring
-7. **🏆 Results & Leaderboard**: Final statistics and ranking display
+1. Register or log in.
+2. Create or join a multiplayer room.
+3. Wait for other players.
+4. Start the synchronized countdown.
+5. Complete the typing challenge.
+6. Track live WPM, accuracy, and progress.
+7. View race results and leaderboard statistics.
 
 ---
 
-## 🚀 Performance Optimizations
+## 📡 API Endpoints
 
-### Frontend Optimizations
-- **Lazy Loading**: Route-based code splitting
-- **OnPush Strategy**: Optimized change detection
-- **Signal-Based State**: Reactive state management
-- **Bundle Optimization**: Tree-shaking and minification
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/register` | Register user |
+| POST | `/api/auth/login` | Authenticate user |
+| POST | `/api/auth/logout` | Logout user |
+| POST | `/api/token/refresh` | Refresh access token |
+| GET | `/api/users/profile` | Retrieve user profile |
+| GET | `/paragraphs/random` | Retrieve typing paragraph |
+| GET | `/api/leaderboard/getStats` | Retrieve leaderboard |
 
-### Backend Optimizations
-- **Redis Caching**: Fast session and game state retrieval
-- **Connection Pooling**: Efficient database connections
-- **WebSocket Clustering**: Scalable real-time connections
-- **Query Optimization**: Efficient database queries
+### WebSocket Events
+
+- `create-room`
+- `join-room`
+- `leave-room`
+- `destroy-room`
+- `get-room`
+- `get-all-rooms`
+- `get-game-state`
+- `countdown`
+- `live-progress`
+- `player-finished`
 
 ---
 
-## 📊 API Documentation
+## 🔐 Authentication and Security
 
-### Authentication Endpoints
-- `POST /auth/login` - User authentication
-- `POST /auth/logout` - Session termination
-- `POST /auth/refresh` - Token refresh
-- `GET /users/profile` - User profile retrieval
+- JWT-based authentication
+- Password hashing with bcrypt
+- HTTP-only authentication cookies
+- Protected frontend and backend routes
+- Request validation
+- Environment-based credential management
+- SSL/TLS for cloud database connections
 
-### Game Endpoints
-- `GET /paragraphs/random` - Random typing content
-- `WebSocket Events` - Real-time game communication
+---
+
+## 📦 Production Build
+
+### Backend
+
+```bash
+cd server
+npm run build
+```
+
+### Frontend
+
+```bash
+cd client
+npm run build
+```
 
 ---
 
 ## 🌟 Future Enhancements
 
-- 🏆 **Tournament Mode**: Organized competitions with brackets
-- 📈 **Advanced Analytics**: Detailed performance insights
-- 🎨 **Theme Customization**: Personalized UI themes
-- 🌍 **Internationalization**: Multi-language support
-- 📱 **Mobile App**: Native mobile applications
-- 🤖 **AI Training**: Intelligent difficulty adjustment
+- Tournament mode
+- Advanced matchmaking
+- Detailed race history
+- Additional typing difficulties
+- Advanced performance analytics
+- Automated integration and load testing
 
 ---
 
-## 🤝 Contributing
+## 👨‍💻 Maintainer
 
-We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) for details.
+**Mohit Kumar**
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+- B.Tech Computer Science & Engineering
+- Lovely Professional University
+- 2026 Graduate
+- Full-Stack Developer
+
+GitHub: [Mohit-kumar123](https://github.com/Mohit-kumar123)
 
 ---
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+The original project documentation identifies the MIT license. Existing contributor rights and applicable attribution requirements remain in effect. The corresponding license file should be confirmed before redistribution.
 
 ---
 
-
----
-
-<div align="center">
-
-**🎯 Ready to test your typing speed? [Start Playing Now!](#quick-start)**
-
-</div>
+⭐ If you find this project interesting, consider starring the repository!
