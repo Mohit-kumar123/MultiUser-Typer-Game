@@ -1,8 +1,8 @@
-import { FRONTEND_URL } from "src/constants/index";
+import { ENV } from "./env.config";
 
 export const wsConfig = {
   cors: {
-    origin: FRONTEND_URL,
+    origin: ENV.CORS_ORIGIN,
     credentials: true,
   },
 };
